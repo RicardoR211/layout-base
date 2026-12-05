@@ -3,5 +3,6 @@ export interface Mensagem {
     nome: string;
     texto: string;
     hora: string;
+    criadaEm?: number;
     lado: "esquerdo" | "direito";
 }

@@ -17,6 +17,9 @@ import type { ResultadoAnalise } from "@/types/analise";
 //Dados fixos
 import { conversasMock } from "../dados/conversas-mock";
 
+//Formatação do balao
+import { estaAgrupada } from "@/lib/estaAgrupada";
+
 export default function Conversa() {
     const [mostrarEstatisticas, setMostrarEstatisticas] = useState(false);
     const [analisando, setAnalisando] = useState(false);
@@ -48,6 +51,7 @@ export default function Conversa() {
             hour: "2-digit",
             minute: "2-digit",
         }),
+        criadaEm: Date.now(),
         lado: falandoComoA ? "esquerdo" : "direito",
         };
 
@@ -143,14 +147,18 @@ export default function Conversa() {
 
                 {/* Área de mensagens */}
                 <div className="flex-1 min-h-0 overflow-y-auto">
-                {conversaAtual.mensagens.map((mensagem) => (
-                    <ChatBalao key={mensagem.id} mensagem={mensagem} sinalizada={
+                {conversaAtual.mensagens.map((mensagem, indice) => (
+                <ChatBalao
+                    key={mensagem.id}
+                    mensagem={mensagem}
+                    agrupada={estaAgrupada(mensagem, conversaAtual.mensagens[indice - 1])}
+                    sinalizada={
                         resultadoAnalise?.porMensagem.some(
-                            (resultado) =>
-                                resultado.id === mensagem.id && resultado.sinalizada
+                            (resultado) => resultado.id === mensagem.id && resultado.sinalizada
                         ) ?? false
-                    } />
-                ))}
+                    }
+                />
+            ))}
                 </div>
 
                 {/* Escrita */}
