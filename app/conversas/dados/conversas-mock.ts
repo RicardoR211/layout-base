@@ -1,5 +1,8 @@
 import type { Conversa } from "@/types/conversa";
 
+import { importarWhats } from "@/lib/importarWhats";
+import chat from "./chat.txt";
+
 export const conversasMock: Conversa[] = [
   {
     id: "1",
@@ -133,5 +136,5 @@ export const conversasMock: Conversa[] = [
       },
     ],
   },
-
+  importarWhats("4", chat),
 ];

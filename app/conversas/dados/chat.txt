@@ -1,0 +1,71 @@
+As mensagens e as ligações são protegidas com a criptografia de ponta a ponta e ficam somente entre você e os participantes desta conversa. Nem mesmo o WhatsApp pode lê-las ou ouvi-las.
+[9/3/26, 3:13:16 PM] Você: <documento omitido> Practical Shader Development - Vertex and Fragment Shaders -- Kyle Halladay -- ( WeLib.org ).pdf
+[9/3/26, 3:13:23 PM] Você: 978-1484244562
+[9/11/26, 6:44:33 PM] Você: https://www.prpgi.ifba.edu.br/
+[9/11/26, 7:27:58 PM] Você: num é 111
+[9/11/26, 7:46:19 PM] Você: <documento omitido> Comprovante_11-09-2026_194605.pdf
+[9/11/26, 7:50:28 PM] Você: <documento omitido> CamScanner 11-09-2026 19.49.pdf
+[9/11/26, 7:52:54 PM] Você: <documento omitido> CamScanner 11-09-2026 19.52.pdf
+[9/11/26, 7:53:32 PM] Você: <documento omitido> CamScanner 11-09-2026 19.53.pdf
+[9/14/26, 4:02:55 PM] Você: “Bom dia/boa noite, professor e colegas. Nós vamos apresentar o nosso projeto de modelagem da plataforma Campus+, desenvolvida a partir da situação-problema do Instituto Horizonte.
+
+O Campus+ é uma plataforma integrada que tem como objetivo reunir serviços acadêmicos, administrativos e financeiros em um único sistema.
+
+A situação-problema apresenta uma instituição que possui cursos presenciais, híbridos e EAD e que enfrenta dificuldades porque muitos processos são realizados em sistemas separados, planilhas ou até mesmo manualmente.
+
+A partir disso, nós fizemos o levantamento dos requisitos e transformamos essas necessidades em modelos UML.”
+
+Explicando o primeiro diagrama
+
+“O primeiro diagrama que vamos apresentar é o Diagrama de Casos de Uso.
+
+Esse diagrama mostra principalmente o que o sistema oferece e quem interage com essas funcionalidades.
+
+Nós identificamos os principais atores, como estudante, professor, coordenador, técnico, monitor, secretaria, bibliotecário, funcionário financeiro e responsável financeiro.
+
+Também identificamos alguns atores externos, como a empresa concedente de estágio, a empresa terceirizada da biblioteca e serviços externos de pagamento e notificação.”
+
+Explicação simples de UC
+
+“As funcionalidades do sistema foram identificadas como casos de uso, representados pela sigla UC, que significa Caso de Uso.
+
+Por exemplo, o UC01 é consultar oferta de disciplinas e o UC02 é realizar matrícula semestral.”
+
+Transição
+
+“Agora, para explicar melhor como os atores foram organizados e também as funcionalidades adicionais que identificamos, vou passar para [Nome da Pessoa 2].”
+[9/14/26, 6:18:15 PM] Você: <documento omitido> anexo-iii-declaracao-do-bolsista-regulamento-ifba (1).pdf
+[9/15/26, 11:27:39 AM] Você: <figurinha omitida>
+[10/5/26, 12:50:42 PM] Você: .
+[10/5/26, 1:33:23 PM] Você: <áudio omitido>
+[10/7/26, 8:24:02 AM] Você: lapsidfmnmdfcj
+[10/20/26, 4:05:34 PM] Você: .
+           🎲 
+           🎲 
+           🎲 
+🎲🎲🎲 
+🎲     🎲 
+🎲     🎲
+[10/22/26, 1:16:57 PM] Você: <documento omitido> novo-projeto-de-jogo.7z
+[10/24/26, 11:56:48 PM] Você: https://github.com/caio-cavalcante/estudo-c/tree/main/provas
+[10/25/26, 7:08:05 PM] Você: https://dl.acm.org/doi/pdf/10.5555/2038836.2038850
+[10/25/26, 7:08:21 PM] Você: https://dl.acm.org/doi/pdf/10.5555/2038836.2038850?__cf_chl_tk=A.ullFwJ9xVvNkxXUaXWAC.pWXGVHOAfmvqi_dwakNo-1792601280-1.0.1.1-cftEqbPzJEb4SBgMTwxVxFH0nF0LX1sWpGqQzkxIexY
+[10/26/26, 5:57:15 PM] Você: <documento omitido> CamScanner 26-10-2026 15.26.pdf
+[10/28/26, 8:41:47 PM] Você: <documento omitido> frequenciaRoque.docx.pdf
+[10/29/26, 2:40:23 PM] Você: <documento omitido> frequenciaRoque.docx.pdf
+[10/31/26, 1:00:11 PM] Você: .
+[11/4/26, 4:40:57 PM] Você: Dia 23 avisar da bolsa
+[11/4/26, 10:39:26 PM] Você: Boa tarde, pessoal! No meu mestrado, estou desenvolvendo uma aula prática de segurança em redes industriais (usando Kali Linux e Metasploit para analisar o protocolo OPC UA), pensando justamente em como tornar isso legal e acessível para a graduação. Para montar algo que realmente faça sentido e ajude a galera, preparei um formulário bem rapidinho (leva uns 5 minutinhos). A opinião de vocês vai guiar os meus próximos passos na pesquisa. 
+OBRIGADA!! 
+https://forms.gle/8wVJsvvVocG1x2gJ7
+[11/8/26, 1:18:27 AM] Você: .
+[11/13/26, 12:14:24 AM] Você: <imagem ocultada>
+[11/15/26, 11:40:07 PM] Você: https://t.me/joinchat/RnFo92HdvZL4iJKL
+[11/18/26, 8:00:45 AM] Você: https://docs.google.com/document/d/1rF_hsS-VJZbTZeMDbYxUb-iAW4kTo2ZT1ysdnR9JreI/edit?usp=sharing
+[11/21/26, 6:37:25 PM] Você: <áudio omitido>
+[11/22/26, 1:48:44 PM] Você: <documento omitido> Redes 1.pdf
+[11/25/26, 10:02:40 AM] Você: <documento omitido> Cópia de frequenciaRoque.docx.pdf
+[11/26/26, 11:49:46 AM] Você: <documento omitido> Prova_Modulo_I_Redes_sem_Gabarito.pdf
+[11/26/26, 11:52:31 AM] Você: <documento omitido> rede.pdf
+[11/27/26, 7:07:23 PM] Você: .
+[12/2/26, 12:44:40 PM] Você: <figurinha omitida>

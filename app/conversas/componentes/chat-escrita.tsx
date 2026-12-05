@@ -33,7 +33,26 @@ export default function ChatEscrita({
         e.target.style.height = "auto";
         e.target.style.height = `${e.target.scrollHeight}px`;
     };
-    
+
+
+    const enviarMensagem = () => {
+        const texto = mensagem.trim();
+
+        if (!texto) return;
+
+        onEnviarMensagem(texto);
+        setMensagem("");
+
+        // A altura é redefinida depois que o React atualiza o textarea.
+        requestAnimationFrame(() => {
+            const textarea = document.querySelector<HTMLTextAreaElement>(
+                "textarea[data-chat-input]"
+            );
+
+            if (textarea) textarea.style.height = "auto";
+        });
+    };
+
     return (
         <div className="w-full border border-gray-200 rounded-t-xl bg-white">
 
@@ -137,10 +156,17 @@ export default function ChatEscrita({
 
                     {/* Campo de escrita */}
                     <textarea
+                        data-chat-input
                         value={mensagem}
                         onChange={(e) => {
                             setMensagem(e.target.value);
                             ajustarAltura(e);
+                        }}
+                        onKeyDown={(e) => {
+                            if (e.key === "Enter" && !e.shiftKey) {
+                                e.preventDefault();
+                                enviarMensagem();
+                            }
                         }}
                         placeholder="Digite sua mensagem ..."
                         rows={1}
@@ -153,16 +179,7 @@ export default function ChatEscrita({
                 {/* Botão enviar */}
                 <button
                     type="button"
-                    onClick={() => {
-                        const texto = mensagem.trim();
-
-                        if(!texto) return;
-
-                        onEnviarMensagem(texto);
-                        setMensagem("");
-
-                        console.log("Mensagem enviada como...");
-                    }}
+                    onClick= { enviarMensagem }
                     className="flex shrink-0 items-center gap-2 rounded-lg bg-gray-900 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-gray-800 active:scale-[0.98]"
                 >
                     

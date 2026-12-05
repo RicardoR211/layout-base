@@ -14,6 +14,7 @@ const nextConfig: NextConfig = {
         loaders: ["@tailwindcss/turbopack"],
         as: "*.css",
       },
+      "*.txt": { type: "text" },
     },
   },
 };
