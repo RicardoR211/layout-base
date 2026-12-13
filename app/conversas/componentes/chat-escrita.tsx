@@ -183,7 +183,7 @@ export default function ChatEscrita({
                     className="flex shrink-0 items-center gap-2 rounded-lg bg-gray-900 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-gray-800 active:scale-[0.98]"
                 >
                     
-                    <span className="hidden sm:inline">Adicionar como Marina</span>
+                    <span className="hidden sm:inline">Adicionar como {falanteAtual === "A" ? primeiroNomeA : primeiroNomeB}</span>
 
                     <ArrowUp className="h-4 w-4 stroke-[2.5]" />
                 </button>

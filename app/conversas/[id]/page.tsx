@@ -10,12 +10,10 @@ import ChatEscrita from "../componentes/chat-escrita";
 import ChatEstatistica from "../componentes/estatistica/chat-estatistica";
 
 //Tipos de dados
-import type { Conversa } from "@/types/conversa";
-import { Mensagem } from "@/types/mensagem";
 import type { ResultadoAnalise } from "@/types/analise";
 
 //Dados fixos
-import { conversasMock } from "../dados/conversas-mock";
+import { useConversas } from "@/app/componentes/conversas";
 
 //Formatação do balao
 import { estaAgrupada } from "@/lib/estaAgrupada";
@@ -29,7 +27,7 @@ export default function Conversa() {
     const params = useParams();
     const id = params.id as string;
 
-    const [conversas, setConversas] = useState<Conversa[]>(conversasMock);
+    const { conversas, adicionarMensagem, selecionarFalante } = useConversas();
     const conversa = conversas.find((item) => item.id === id);
 
     if(!conversa) {
@@ -38,44 +36,7 @@ export default function Conversa() {
 
     const conversaAtual = conversa;
 
-    function adicionarMensagem(texto: string) {
-        const falandoComoA = conversaAtual.falanteAtual === "A";
-
-        const novaMensagem: Mensagem = {
-        id: Date.now(),
-        nome: falandoComoA
-            ? conversaAtual.participanteA
-            : conversaAtual.participanteB,
-        texto,
-        hora: new Date().toLocaleTimeString("pt-BR", {
-            hour: "2-digit",
-            minute: "2-digit",
-        }),
-        criadaEm: Date.now(),
-        lado: falandoComoA ? "esquerdo" : "direito",
-        };
-
-        setConversas((atuais) =>
-            atuais.map((item) =>
-                item.id === id
-                ? {
-                    ...item,
-                    mensagens: [...item.mensagens, novaMensagem],
-                    }
-                : item
-            )
-        );
-    }
-
-    function selecionarFalante(falante: "A" | "B") {
-        setConversas((atuais) =>
-            atuais.map((item) =>
-            item.id === id
-                ? { ...item, falanteAtual: falante }
-                : item
-            )
-        );
-    }   
+    
 
     async function analisarConversa() {
         setAnalisando(true) 
@@ -166,8 +127,8 @@ export default function Conversa() {
                     <ChatEscrita participanteA={conversaAtual.participanteA}
                                 participanteB={conversaAtual.participanteB}
                                 falanteAtual={conversaAtual.falanteAtual}
-                                onSelecionarFalante={selecionarFalante}
-                                onEnviarMensagem={adicionarMensagem} />
+                                onSelecionarFalante={(falante) => selecionarFalante(id, falante)}
+                                onEnviarMensagem={(texto) => adicionarMensagem(id, texto)} />
                 </div>
 
             </section>

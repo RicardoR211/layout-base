@@ -1,0 +1,84 @@
+"use client";
+
+import { createContext, useContext, useState } from "react";
+import { conversasMock } from "../conversas/dados/conversas-mock";
+import type { Conversa } from "@/types/conversa";
+import type { Mensagem } from "@/types/mensagem";
+
+interface ConversasContextoValor {
+    conversas: Conversa[];
+    adicionarMensagem: (id: string, texto: string) => void;
+    selecionarFalante: (id: string, falante: "A" | "B") => void;
+    criarConversa: (participanteA: string, participanteB: string) => string;
+    removerConversa: (id: string) => void;
+}
+
+const ConversasContexto = createContext<ConversasContextoValor | null>(null);
+
+export function ConversasProvider({ children }: { children: React.ReactNode }) {
+    const [conversas, setConversas] = useState<Conversa[]>(conversasMock);
+
+    function removerConversa(id: string) {
+        setConversas((atuais) => atuais.filter((conversa) => conversa.id !== id));
+    }
+
+    function criarConversa(participanteA: string, participanteB: string) {
+        const novaConversa: Conversa = {
+            id: crypto.randomUUID(),
+            participanteA: participanteA.trim(),
+            participanteB: participanteB.trim(),
+            falanteAtual: "A",
+            origem: "digitada",
+            mensagens: [],
+        };
+
+        setConversas((atuais) => [...atuais, novaConversa]);
+
+        return novaConversa.id;
+    }
+
+
+    function atualizarConversa(id: string, atualizar: (conversa: Conversa) => Conversa) {
+        setConversas((atuais) =>
+            atuais.map((conversa) => (conversa.id === id ? atualizar(conversa) : conversa))
+        );
+    }
+
+    function adicionarMensagem(id: string, texto: string) {
+        const agora = new Date();
+
+        atualizarConversa(id, (conversa) => {
+            const falandoComoA = conversa.falanteAtual === "A";
+
+            const novaMensagem: Mensagem = {
+                id: agora.getTime(),
+                nome: falandoComoA ? conversa.participanteA : conversa.participanteB,
+                texto,
+                hora: agora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }),
+                criadaEm: agora.getTime(),
+                lado: falandoComoA ? "esquerdo" : "direito",
+            };
+
+            return { ...conversa, mensagens: [...conversa.mensagens, novaMensagem] };
+        });
+    }
+
+    function selecionarFalante(id: string, falante: "A" | "B") {
+        atualizarConversa(id, (conversa) => ({ ...conversa, falanteAtual: falante }));
+    }
+
+    return (
+        <ConversasContexto.Provider value={{ conversas, adicionarMensagem, selecionarFalante, criarConversa, removerConversa }}>
+            {children}
+        </ConversasContexto.Provider>
+    );
+}
+
+
+export function useConversas() {
+    const contexto = useContext(ConversasContexto);
+
+    if (!contexto) throw new Error("useConversas precisa estar dentro do ConversasProvider.");
+
+    return contexto;
+}

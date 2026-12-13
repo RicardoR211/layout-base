@@ -11,9 +11,9 @@ import {
   Plus,
   Search,
 } from "lucide-react";
-import Conversa from "../conversas/[id]/page";
-import { Mensagem } from "@/types/mensagem";
-import { conversasMock } from "../conversas/dados/conversas-mock";
+
+//Dados
+import { useConversas } from "./conversas";
 
 type Origem = "importada" | "digitada";
 
@@ -27,6 +27,8 @@ const FILTROS = [
 type Filtro = "todas" | "importada" | "digitada";
 
 export default function BarraLateral() {
+  const { conversas } = useConversas();
+
   //Variáveis
   const [filtro, setFiltro] = useState<Filtro>("todas");
   const [busca, setBusca] = useState("");
@@ -40,7 +42,7 @@ export default function BarraLateral() {
   const lista = useMemo(() => {
     const termo = busca.trim().toLowerCase();
 
-    return conversasMock.filter((c) => {
+    return conversas.filter((c) => {
       const correspondeOrigem =
         filtro === "todas" || c.origem === filtro;
 
@@ -54,7 +56,7 @@ export default function BarraLateral() {
 
       return correspondeOrigem && correspondeBusca;
     });
-  }, [filtro, busca]);
+  }, [conversas, filtro, busca]);
 
 
   return (
@@ -81,7 +83,7 @@ export default function BarraLateral() {
         >
           <MessageSquare className="h-4 w-4" />
           <span className="flex-1">Conversas</span>
-          <span className="text-xs font-normal text-gray-500">{conversasMock.length}</span>
+          <span className="text-xs font-normal text-gray-500">{conversas.length}</span>
         </Link>
         <Link
           href="/analises"
@@ -178,7 +180,7 @@ export default function BarraLateral() {
                 <span className="min-w-0 flex-1">
                   <span className="flex items-baseline justify-between gap-2">
                     <span className="truncate text-sm font-medium text-gray-900">{c.participanteA}</span>
-                    <span className="shrink-0 text-[11px] text-gray-400">{ultimaMensagem.hora}</span>
+                    <span className="shrink-0 text-[11px] text-gray-400">{ultimaMensagem?.hora}</span>
                   </span>
                   <span className="block truncate text-xs text-gray-500">{ultimaMensagem?.texto ?? "Nenhuma mensagem"}</span>
                 </span>
