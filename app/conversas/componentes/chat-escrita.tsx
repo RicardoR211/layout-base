@@ -144,7 +144,7 @@ export default function ChatEscrita({
             <div className="flex items-center justify-between gap-2 rounded-b-xl border-t border-gray-200 px-5 py-3 ">
 
                 {/* Lado esquerdo */}
-                <div className="flex flex-1 items-center gap-4">
+                <div className="gap-1 flex flex-1 items-center sm:gap-4">
 
                     {/* Anexar arquivo */}
                     <button

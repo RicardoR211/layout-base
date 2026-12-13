@@ -1,7 +1,7 @@
 "use client";
 
 import { iniciais } from "@/lib/iniciais";
-import { BarChart3, ChevronRight, MoreHorizontal } from "lucide-react";
+import { BarChart3, MoreHorizontal } from "lucide-react";
 import { useState } from "react";
 
 const C = {id: "1", 
@@ -39,7 +39,10 @@ export default function ChatCabecalho({ nome, origem, totalMensagens, onOpenStat
                         {nome}
                     </p>
                     <p className="truncate text-[14px] text-gray-500">
-                        {origem === "digitada" ? "Conversa digitada" : "Conversa importada"} · {totalMensagens} mensagens · 2 participantes
+                        <span className="hidden sm:inline">
+                            {origem === "digitada" ? "Conversa digitada" : "Conversa importada"} ·{" "}
+                        </span>
+                        {totalMensagens} mensagens
                     </p>
                 </div>
             </div>
