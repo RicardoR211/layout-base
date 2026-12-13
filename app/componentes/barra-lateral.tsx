@@ -2,7 +2,8 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import type { SubmitEvent as ReactSubmitEvent } from "react";
 import { iniciais } from "@/lib/iniciais";
 import {
   BarChart3,
@@ -14,6 +15,7 @@ import {
 
 //Dados
 import { useConversas } from "./conversas";
+import { LIMITE_NOME } from "@/lib/limites";
 
 type Origem = "importada" | "digitada";
 
@@ -27,7 +29,13 @@ const FILTROS = [
 type Filtro = "todas" | "importada" | "digitada";
 
 export default function BarraLateral() {
-  const { conversas } = useConversas();
+  //Criacao de Conversas
+  const { conversas, criarConversa } = useConversas();
+  const router = useRouter();
+
+  const [mostrarFormulario, setMostrarFormulario] = useState(false);
+  const [participanteA, setParticipanteA] = useState("");
+  const [participanteB, setParticipanteB] = useState("");
 
   //Variáveis
   const [filtro, setFiltro] = useState<Filtro>("todas");
@@ -38,6 +46,8 @@ export default function BarraLateral() {
   const idAtivo = pathname.split("/").pop();
   const emConversa = pathname.startsWith("/conversas/");
   const emAnalises = pathname.startsWith("/analises");
+
+ 
 
   const lista = useMemo(() => {
     const termo = busca.trim().toLowerCase();
@@ -58,6 +68,22 @@ export default function BarraLateral() {
     });
   }, [conversas, filtro, busca]);
 
+  function handleCriarConversa(event: ReactSubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    const nomeA = participanteA.trim();
+    const nomeB = participanteB.trim();
+
+    if (!nomeA || !nomeB) return;
+
+    const id = criarConversa(nomeA, nomeB);
+
+    setParticipanteA("");
+    setParticipanteB("");
+    setMostrarFormulario(false);
+
+    router.push(`/conversas/${id}`);
+  }
 
   return (
     <aside className="hidden min-h-screen w-[264px] shrink-0 flex-col border-r border-gray-200 bg-gray-100 px-3 py-4 md:flex">
@@ -109,10 +135,63 @@ export default function BarraLateral() {
           type="button"
           aria-label="Nova conversa"
           className="flex h-7 w-7 items-center justify-center rounded-md border border-gray-200 bg-white text-gray-900 shadow-sm transition-colors hover:bg-gray-50"
+          onClick={() => setMostrarFormulario(true)}
         >
           <Plus className="h-4 w-4" />
         </button>
       </div>
+
+      {/* Formulario de adicao de chat novo */}
+      {mostrarFormulario && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+          <form
+            onSubmit={handleCriarConversa}
+            className="w-full max-w-sm rounded-xl bg-white p-5 shadow-lg"
+          >
+            <h2 className="mb-4 text-lg font-semibold text-gray-900">
+              Nova conversa
+            </h2>
+
+            <label className="mb-1 block text-sm text-gray-700">
+              Participante A
+            </label>
+            <input
+              maxLength={LIMITE_NOME}
+              required
+              autoFocus
+              value={participanteA}
+              onChange={(event) => setParticipanteA(event.target.value)}
+              className="mb-3 h-10 w-full rounded-lg border border-gray-300 px-3 text-sm outline-none focus:border-gray-500"
+            />
+
+            <label className="mb-1 block text-sm text-gray-700">
+              Participante B
+            </label>
+            <input
+              required
+              value={participanteB}
+              onChange={(event) => setParticipanteB(event.target.value)}
+              className="mb-5 h-10 w-full rounded-lg border border-gray-300 px-3 text-sm outline-none focus:border-gray-500"
+            />
+
+            <div className="flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setMostrarFormulario(false)}
+                className="rounded-lg border border-gray-300 px-3 py-2 text-sm"
+              >
+                Cancelar
+              </button>
+              <button
+                type="submit"
+                className="rounded-lg bg-gray-900 px-3 py-2 text-sm text-white"
+              >
+                Criar conversa
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
 
       {/* Busca */}
       <div className="relative">

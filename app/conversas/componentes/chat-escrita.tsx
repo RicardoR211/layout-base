@@ -27,7 +27,9 @@ export default function ChatEscrita({
     const [mensagem, setMensagem] = useState("");
     const primeiroNomeA = nomeInicial(participanteA);
     const primeiroNomeB = nomeInicial(participanteB);
-
+    
+    const nomeAExibicao = primeiroNomeA.length > 10 ? `${primeiroNomeA.slice(0, 9)}…` : primeiroNomeA;
+    const nomeBExibicao = primeiroNomeB.length > 10 ? `${primeiroNomeB.slice(0, 9)}…` : primeiroNomeB;
 
     const ajustarAltura = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
         e.target.style.height = "auto";
@@ -62,18 +64,20 @@ export default function ChatEscrita({
                 {/* Quem está falando */}
                 <div className="flex items-center gap-3">
 
+                    {/* Caso futuramente o espaço fique vazando a solução mais rapida é ocultar esse bloco
+                    nos celulares, mas o ajuste q eu fiz diminuindo os gaps em celulares ja foi o suficente. */}
                     <p className="text-[11px] font-medium uppercase tracking-wider text-gray-400">
                         Quem está falando
                     </p>
 
                     {/* Seleção de pessoa */}
-                    <div className="flex items-center gap-5 rounded-xl bg-gray-100 p-1">
+                    <div className="flex items-center gap-1 rounded-xl bg-gray-100 p-1 sm:gap-5">
 
                         {/* Primeira Pessoa */}
                         <button
                             aria-pressed={falanteAtual === "A"}
                             onClick={() => onSelecionarFalante("A")}
-                            className={"flex items-center gap-2 rounded-lg px-2.5 py-1.5 transition-all " +
+                            className={"flex items-center rounded-lg py-1.5 transition-all gap-1.5 px-1.5 sm:gap-2 sm:px-2.5 " +
                                         (falanteAtual === "A"
                                             ? "bg-gray-900 text-white shadow-md"
                                             : "bg-transparent text-gray-600 hover:bg-white")
@@ -85,7 +89,7 @@ export default function ChatEscrita({
                             </span>
 
                             <span className="text-[14px] font-medium">
-                                {primeiroNomeA}
+                                {nomeAExibicao}
                             </span>
 
                         </button>
@@ -94,7 +98,7 @@ export default function ChatEscrita({
                         <button
                             aria-pressed={falanteAtual === "B"}
                             onClick={() => onSelecionarFalante("B")}
-                            className={"flex items-center gap-2 rounded-lg px-2.5 py-1.5 transition-all " +
+                            className={"flex items-center rounded-lg py-1.5 transition-all gap-1.5 px-1.5 sm:gap-2 sm:px-2.5 " +
                                         (falanteAtual === "B"
                                             ? "bg-gray-900 text-white shadow-md"
                                             : "bg-transparent text-gray-600 hover:bg-white")
@@ -106,7 +110,7 @@ export default function ChatEscrita({
                             </span>
 
                             <span className="text-[14px] font-medium">
-                                {primeiroNomeB}
+                                {nomeBExibicao}
                             </span>
 
                         </button>
@@ -183,7 +187,7 @@ export default function ChatEscrita({
                     className="flex shrink-0 items-center gap-2 rounded-lg bg-gray-900 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-gray-800 active:scale-[0.98]"
                 >
                     
-                    <span className="hidden sm:inline">Adicionar como {falanteAtual === "A" ? primeiroNomeA : primeiroNomeB}</span>
+                    <span className="hidden sm:inline">Adicionar como {falanteAtual === "A" ? nomeAExibicao : nomeBExibicao}</span>
 
                     <ArrowUp className="h-4 w-4 stroke-[2.5]" />
                 </button>

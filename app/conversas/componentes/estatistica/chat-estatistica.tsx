@@ -19,21 +19,21 @@ interface ChatEstatisticaProps {
 }
 
 const analise = {
-  "geral": {
-    "risco": { "nivel": "Moderado", "pontuacao": 48 },
-    "categorias": [
-      { "nome": "Construção de confiança", "ocorrencias": 2 }
+    "geral": {
+        "risco": { "nivel": "Moderado", "pontuacao": 48 },
+        "categorias": [
+            { "nome": "Construção de confiança", "ocorrencias": 2 }
+        ]
+    },
+    "porMensagem": [
+        { "idMensagem": 1, "categorias": ["Construção de confiança"] },
+        { "idMensagem": 2, "categorias": [] }
     ]
-  },
-  "porMensagem": [
-    { "idMensagem": 1, "categorias": ["Construção de confiança"] },
-    { "idMensagem": 2, "categorias": [] }
-  ]
 };
 
 
-export default function ChatEstatistica({ onClose, onAnalisar, resultado, 
-    participanteA, participanteB, 
+export default function ChatEstatistica({ onClose, onAnalisar, resultado,
+    participanteA, participanteB,
     mensagens, analisadaEm }: ChatEstatisticaProps) {
 
     //Caso não tenha sido analisada
@@ -59,7 +59,7 @@ export default function ChatEstatistica({ onClose, onAnalisar, resultado,
             </aside>
         );
     }
-    
+
     const mensagemPorId = new Map(
         mensagens.map((mensagem) => [mensagem.id, mensagem])
     );
@@ -92,14 +92,14 @@ export default function ChatEstatistica({ onClose, onAnalisar, resultado,
         pontuacao < 35
             ? "Baixo"
             : pontuacao < 60
-            ? "Moderado"
-            : "Alto";
+                ? "Moderado"
+                : "Alto";
 
     return (
         <aside className="
                 flex w-full shrink-0 flex-col bg-white
                 lg:w-[420px] lg:border-l lg:border-gray-200"
-            >
+        >
 
             {/* Cabeçalho */}
             <header className="flex shrink-0 items-center justify-between border-b border-gray-300 px-5 py-3">
@@ -145,7 +145,7 @@ export default function ChatEstatistica({ onClose, onAnalisar, resultado,
                 /> */}
 
                 {/* bloco com ...*/}
-               <div className="grid grid-cols-2 gap-3 max-w-sm mt-3">
+                <div className="grid grid-cols-2 gap-3 max-w-sm mt-3">
                     {/* mensagem */}
                     <div className="rounded-xl border border-gray-200 bg-white p-4">
                         <p className="text-sm text-gray-500">Mensagens</p>
@@ -178,21 +178,21 @@ export default function ChatEstatistica({ onClose, onAnalisar, resultado,
 
                 {/* Padrões detectados, cada um tem uma barra de progresso que é baseada no totalDele/totalEncontrado */}
                 <div>
-                    
+
                 </div>
 
                 {/* Linha do tempo */}
                 <div>
-                    
+
                 </div>
 
                 {/* Botão de exportar relatório */}
                 <div>
-                    
+
                 </div>
             </div>
 
-            
+
 
         </aside>
     );

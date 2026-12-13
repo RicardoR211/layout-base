@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useState } from "react";
 import { conversasMock } from "../conversas/dados/conversas-mock";
+import { LIMITE_NOME } from "@/lib/limites";
 import type { Conversa } from "@/types/conversa";
 import type { Mensagem } from "@/types/mensagem";
 
@@ -25,8 +26,8 @@ export function ConversasProvider({ children }: { children: React.ReactNode }) {
     function criarConversa(participanteA: string, participanteB: string) {
         const novaConversa: Conversa = {
             id: crypto.randomUUID(),
-            participanteA: participanteA.trim(),
-            participanteB: participanteB.trim(),
+            participanteA: participanteA.trim().slice(0, LIMITE_NOME),
+            participanteB: participanteB.trim().slice(0, LIMITE_NOME),
             falanteAtual: "A",
             origem: "digitada",
             mensagens: [],
