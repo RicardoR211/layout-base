@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Grooming Guard
 
-## Getting Started
+Protótipo de pesquisa para organizar conversas e analisar mensagens com o Sentinela. A pessoa adiciona ou seleciona uma conversa, revisa as mensagens e solicita a análise quando estiver pronta.
 
-First, run the development server:
+## Funcionalidades atuais
+
+- Interface inicial e navegação responsiva com barra lateral.
+- Criação de conversas com dois participantes.
+- Adição de mensagens e alternância entre os falantes A e B.
+- Busca e filtros por origem da conversa.
+- Análise de uma conversa por meio da API do Sentinela.
+- Painel por conversa com pontuação média, quantidade de mensagens sinalizadas e resultado por mensagem.
+- Resultado e horário da análise associados à conversa durante a sessão atual.
+
+## Tecnologias
+
+- Next.js com App Router
+- React e TypeScript
+- Tailwind CSS
+- Lucide React para ícones
+
+## Requisitos
+
+- Node.js instalado
+- pnpm
+- API do Sentinela disponível para receber as análises
+
+## Como executar
+
+Instale as dependências na pasta do projeto:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Configure a URL da API do Sentinela em `.env.local`, na raiz do projeto:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```env
+SENTINELA_API_URL=http://127.0.0.1:8000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Ajuste o endereço caso a API esteja rodando em outra URL ou porta. Inicie a API do Sentinela separadamente e, em outro terminal, rode o frontend:
 
-## Learn More
+```bash
+pnpm dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+Abra [http://localhost:3000](http://localhost:3000) no navegador.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Análise das mensagens
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+O botão de análise envia as mensagens da conversa para a rota `/api/analisar-conversa`. Essa rota consulta o Sentinela mensagem por mensagem, calcula a média das probabilidades de risco e devolve a quantidade de mensagens sinalizadas e os resultados individuais.
 
-## Deploy on Vercel
+A API espera que cada resposta do Sentinela contenha `risk_probability` e `risk_detected`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Limitações atuais
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- As conversas e análises ficam em memória no Provider. Elas permanecem ao navegar entre telas, mas são perdidas ao atualizar ou fechar a página.
+- A página `/analises` ainda está em construção.
+- A exclusão de conversas ainda não foi implementada.
+
+## Comandos úteis
+
+```bash
+pnpm dev
+pnpm lint
+pnpm build
+```
+
