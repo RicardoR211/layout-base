@@ -11,6 +11,7 @@ import {
   MessageSquare,
   Plus,
   Search,
+  X
 } from "lucide-react";
 
 //Dados
@@ -93,17 +94,29 @@ export default function BarraLateral() {
         ? "fixed inset-0 z-50 flex w-full md:static md:inset-auto md:z-auto md:w-[264px]"
         : "hidden w-[264px] md:flex")
     }>
+      {/* Botão para fechar o menu lateral */}
+      <button
+        type="button"
+        aria-label="Fechar menu"
+        onClick={fecharMenuMobile}
+        className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-lg text-gray-600 hover:bg-gray-200 md:hidden"
+      >
+        <X className="h-5 w-5" />
+      </button>
       {/* Logo */}
-      <Link href="/" className="flex items-center gap-2.5 px-1.5 pb-4">
+      <Link href="/" onClick={fecharMenuMobile} className="flex items-center gap-2.5 px-1.5 pb-4">
         <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gray-900 text-white">
           <Home className="h-4 w-4" />
         </span>
-        <span className="text-[17px] font-semibold text-gray-900">Início</span>
+        <span className="text-[17px] text-base font-bold uppercase text-gray-900">Início</span>
       </Link>
 
       {/* Navegação */}
       <nav className="flex flex-col gap-1">
-        <Link
+        {/* Removido pois não combina com o fluxo, estava funcionando mais como um contador de conversas criadas
+        Deixei pois caso, futuramente, precisemos de uma pagina somente da lista de conversas a implementação
+        já estará quase pronta. */}
+        {/* <Link
           href="/conversas/1"
           aria-current={emConversa ? "page" : undefined}
           className={
@@ -116,9 +129,10 @@ export default function BarraLateral() {
           <MessageSquare className="h-4 w-4" />
           <span className="flex-1">Conversas</span>
           <span className="text-xs font-normal text-gray-500">{conversas.length}</span>
-        </Link>
+        </Link> */}
         <Link
           href="/analises"
+          onClick={fecharMenuMobile}
           aria-current={emAnalises ? "page" : undefined}
           className={
             "flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm transition-colors " +
@@ -248,6 +262,7 @@ export default function BarraLateral() {
             <li key={c.id}>
               <Link
                 href={`/conversas/${c.id}`}
+                onClick={fecharMenuMobile}
                 aria-current={on ? "page" : undefined}
                 className={
                   "flex w-full items-center gap-3 rounded-lg px-2 py-2.5 text-left transition-colors " +

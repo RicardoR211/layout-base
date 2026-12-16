@@ -1,3 +1,5 @@
+import Navegacao from "./componentes/navegacao";
+
 import {
   ArrowRight,
   Shield,
@@ -24,9 +26,7 @@ export default function HomePage() {
     <div className="flex min-h-screen min-w-0 flex-1 flex-col bg-gray-50 font-sans text-gray-900 antialiased">
       <div className="flex min-w-0 flex-1 flex-col bg-gray-50">
         {/* Topbar */}
-        <header className="flex h-[41px] shrink-0 items-center border-b border-gray-200 bg-white px-6">
-          <span className="text-base font-medium text-gray-900">Início</span>
-        </header>
+        <Navegacao titulo="Início" />
 
         {/* Conteúdo */}
         <main className="flex flex-1 items-center justify-center overflow-y-auto px-6 py-10">
