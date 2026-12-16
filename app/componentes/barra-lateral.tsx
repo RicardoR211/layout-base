@@ -30,7 +30,8 @@ type Filtro = "todas" | "importada" | "digitada";
 
 export default function BarraLateral() {
   //Criacao de Conversas
-  const { conversas, criarConversa } = useConversas();
+  const { conversas, criarConversa, menuMobileAberto, fecharMenuMobile
+  } = useConversas();
   const router = useRouter();
 
   const [mostrarFormulario, setMostrarFormulario] = useState(false);
@@ -47,7 +48,7 @@ export default function BarraLateral() {
   const emConversa = pathname.startsWith("/conversas/");
   const emAnalises = pathname.startsWith("/analises");
 
- 
+
 
   const lista = useMemo(() => {
     const termo = busca.trim().toLowerCase();
@@ -86,7 +87,12 @@ export default function BarraLateral() {
   }
 
   return (
-    <aside className="hidden min-h-screen w-[264px] shrink-0 flex-col border-r border-gray-200 bg-gray-100 px-3 py-4 md:flex">
+    <aside className={
+      "relative min-h-screen shrink-0 flex-col border-r border-gray-200 bg-gray-100 px-3 py-4 " +
+      (menuMobileAberto
+        ? "fixed inset-0 z-50 flex w-full md:static md:inset-auto md:z-auto md:w-[264px]"
+        : "hidden w-[264px] md:flex")
+    }>
       {/* Logo */}
       <Link href="/" className="flex items-center gap-2.5 px-1.5 pb-4">
         <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gray-900 text-white">
@@ -229,7 +235,7 @@ export default function BarraLateral() {
 
 
       {/* Arrumar em casa */}
-      {/* Lista de conversas */}  
+      {/* Lista de conversas */}
       <ul className="-mx-1 flex-1 space-y-0.5 overflow-y-auto px-1">
         {lista.map((c) => {
           const on = c.id === idAtivo;

@@ -12,11 +12,27 @@ interface ConversasContextoValor {
     selecionarFalante: (id: string, falante: "A" | "B") => void;
     criarConversa: (participanteA: string, participanteB: string) => string;
     removerConversa: (id: string) => void;
+
+    menuMobileAberto: boolean;
+    alternarMenuMobile: () => void;
+    fecharMenuMobile: () => void;
 }
 
 const ConversasContexto = createContext<ConversasContextoValor | null>(null);
 
 export function ConversasProvider({ children }: { children: React.ReactNode }) {
+    //Parte do menu mobile
+    const [menuMobileAberto, setMenuMobileAberto] = useState(false);
+
+    function alternarMenuMobile() {
+    setMenuMobileAberto((aberto) => !aberto);
+    }
+
+    function fecharMenuMobile() {
+    setMenuMobileAberto(false);
+    }
+
+    //Parte das conversas
     const [conversas, setConversas] = useState<Conversa[]>(conversasMock);
 
     function removerConversa(id: string) {
@@ -69,8 +85,19 @@ export function ConversasProvider({ children }: { children: React.ReactNode }) {
     }
 
     return (
-        <ConversasContexto.Provider value={{ conversas, adicionarMensagem, selecionarFalante, criarConversa, removerConversa }}>
-            {children}
+        <ConversasContexto.Provider
+        value={{
+            conversas,
+            adicionarMensagem,
+            selecionarFalante,
+            criarConversa,
+            removerConversa,
+            menuMobileAberto,
+            alternarMenuMobile,
+            fecharMenuMobile,
+        }}
+        >
+        {children}
         </ConversasContexto.Provider>
     );
 }

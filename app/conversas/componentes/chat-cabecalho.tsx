@@ -1,8 +1,9 @@
 "use client";
 
 import { iniciais } from "@/lib/iniciais";
-import { BarChart3, MoreHorizontal } from "lucide-react";
+import { BarChart3, Menu, MoreHorizontal } from "lucide-react";
 import { useState } from "react";
+import { useConversas } from "@/app/componentes/conversas";
 
 const C = {id: "1", 
     nome: "Marina Costa", 
@@ -24,12 +25,23 @@ interface ChatCabecalhoProps {
 
 export default function ChatCabecalho({ nome, origem, totalMensagens, onOpenStatistics, onAnalizar, analisando}: ChatCabecalhoProps) {
     const [mostrarAcoes, setMostrarAcoes] = useState(false);
+    const { alternarMenuMobile, menuMobileAberto } = useConversas();
 
     return (
         <div className="flex w-full items-center justify-between gap-4 border-b border-gray-200 bg-white px-6 py-4">
- 
+
             {/* Identificação da conversa */}
             <div className="flex min-w-0 items-center gap-4">
+
+                {/* Botão para acesso do menu em celulares */}
+                <button type="button" 
+                aria-label="Abrir menu"
+                aria-expanded={menuMobileAberto}
+                onClick={alternarMenuMobile}
+                className="shrink-0 text-gray-700 md:hidden">
+                    <Menu size={24} />
+                </button>
+
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gray-900 text-[16px] font-semibold text-white">
                     {iniciais(nome)}
                 </span>
@@ -67,9 +79,9 @@ export default function ChatCabecalho({ nome, origem, totalMensagens, onOpenStat
                         type="button"
                         onClick={onAnalizar}
                         disabled={analisando}
-                        className="rounded-lg bg-gray-900 px-4 py-2 text-[14px] font-[500] text-white transition hover:bg-gray-800"
+                        className="rounded-lg bg-gray-900 px-4 py-2 text-[14px] font-[500] text-white transition hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-60"
                     >
-                        <span className="@md:hidden"> {analisando ? "Analisando..." : "Analisar"} </span>
+                        <span className="@md:hidden "> {analisando ? "Analisando..." : "Analisar"} </span>
                         <span className="hidden @md:inline"> {analisando ? "Analisando..." : "Analisar Conversa"} </span>
                     </button>
                 </div>
