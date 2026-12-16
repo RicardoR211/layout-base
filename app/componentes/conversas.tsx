@@ -7,20 +7,38 @@ import type { Conversa } from "@/types/conversa";
 import type { Mensagem } from "@/types/mensagem";
 
 interface ConversasContextoValor {
+    //Compartilhamento do array das conversas
     conversas: Conversa[];
     adicionarMensagem: (id: string, texto: string) => void;
     selecionarFalante: (id: string, falante: "A" | "B") => void;
     criarConversa: (participanteA: string, participanteB: string) => string;
     removerConversa: (id: string) => void;
 
+    // Menu lateral do mobile
     menuMobileAberto: boolean;
     alternarMenuMobile: () => void;
     fecharMenuMobile: () => void;
+
+    // Abertura do formulario de criação de chat
+    formNovaConversaAberto: boolean;
+    abrirFormNovaConversa: () => void;
+    fecharFormNovaConversa: () => void;
 }
 
 const ConversasContexto = createContext<ConversasContextoValor | null>(null);
 
 export function ConversasProvider({ children }: { children: React.ReactNode }) {
+    //Parte do formulario
+    const [formNovaConversaAberto, setFormNovaConversaAberto] = useState(false);
+
+    function abrirFormNovaConversa() {
+        setFormNovaConversaAberto(true);
+    }
+
+    function fecharFormNovaConversa() {
+        setFormNovaConversaAberto(false);
+    }
+
     //Parte do menu mobile
     const [menuMobileAberto, setMenuMobileAberto] = useState(false);
 
@@ -95,6 +113,9 @@ export function ConversasProvider({ children }: { children: React.ReactNode }) {
             menuMobileAberto,
             alternarMenuMobile,
             fecharMenuMobile,
+            formNovaConversaAberto,
+            abrirFormNovaConversa,
+            fecharFormNovaConversa
         }}
         >
         {children}

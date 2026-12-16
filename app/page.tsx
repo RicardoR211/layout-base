@@ -1,4 +1,5 @@
 import Navegacao from "./componentes/navegacao";
+import BotaoNovaConversa from "./componentes/botao-nova-conversa";
 
 import {
   ArrowRight,
@@ -61,13 +62,13 @@ export default function HomePage() {
               ))}
             </ol>
 
-            <a
-              href="/chat"
+            <BotaoNovaConversa
+              ariaLabel="Criar nova conversa"
               className="mt-5 inline-flex items-center gap-2 rounded-lg bg-gray-900 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-gray-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"
             >
-              Ir para o chat
+              Criar nova conversa
               <ArrowRight className="h-3.5 w-3.5" />
-            </a>
+            </BotaoNovaConversa>
 
             <p className="mt-2.5 text-sm text-gray-400">
               Protótipo de pesquisa · não é necessário login · nada é enviado até você analisar a conversa.
