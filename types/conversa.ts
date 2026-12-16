@@ -1,4 +1,5 @@
 import { Mensagem } from "./mensagem";
+import type { ResultadoAnalise } from "./analise";
 
 export interface Conversa {
     id: string;
@@ -7,4 +8,6 @@ export interface Conversa {
     falanteAtual: "A" | "B";
     origem: "importada" | "digitada";
     mensagens: Mensagem[];
+    resultadoAnalise?: ResultadoAnalise;
+    analisadaEm?: string;
 }

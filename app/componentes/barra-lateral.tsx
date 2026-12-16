@@ -8,7 +8,6 @@ import { iniciais } from "@/lib/iniciais";
 import {
   BarChart3,
   Home,
-  MessageSquare,
   Plus,
   Search,
   X
@@ -18,9 +17,6 @@ import {
 import { useConversas } from "./conversas";
 import { LIMITE_NOME } from "@/lib/limites";
 import BotaoNovaConversa from "./botao-nova-conversa";
-
-type Origem = "importada" | "digitada";
-
 
 const FILTROS = [
   { id: "todas", label: "Todas" },
@@ -32,7 +28,7 @@ type Filtro = "todas" | "importada" | "digitada";
 
 export default function BarraLateral() {
   //Criacao de Conversas
-  const { conversas, criarConversa, menuMobileAberto, fecharMenuMobile, formNovaConversaAberto, abrirFormNovaConversa, fecharFormNovaConversa
+  const { conversas, criarConversa, menuMobileAberto, fecharMenuMobile, formNovaConversaAberto, fecharFormNovaConversa
   } = useConversas();
   const router = useRouter();
 
@@ -46,7 +42,6 @@ export default function BarraLateral() {
   //Filtros
   const pathname = usePathname();
   const idAtivo = pathname.split("/").pop();
-  const emConversa = pathname.startsWith("/conversas/");
   const emAnalises = pathname.startsWith("/analises");
 
 

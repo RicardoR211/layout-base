@@ -3,6 +3,7 @@
 import { createContext, useContext, useState } from "react";
 import { conversasMock } from "../conversas/dados/conversas-mock";
 import { LIMITE_NOME } from "@/lib/limites";
+import type { ResultadoAnalise } from "@/types/analise";
 import type { Conversa } from "@/types/conversa";
 import type { Mensagem } from "@/types/mensagem";
 
@@ -13,6 +14,7 @@ interface ConversasContextoValor {
     selecionarFalante: (id: string, falante: "A" | "B") => void;
     criarConversa: (participanteA: string, participanteB: string) => string;
     removerConversa: (id: string) => void;
+    salvarAnalise: (id: string, resultado: ResultadoAnalise, analisadaEm: string) => void;
 
     // Menu lateral do mobile
     menuMobileAberto: boolean;
@@ -79,6 +81,10 @@ export function ConversasProvider({ children }: { children: React.ReactNode }) {
         );
     }
 
+    function salvarAnalise(id: string, resultado: ResultadoAnalise, analisadaEm: string) {
+        atualizarConversa(id, (conversa) => ({ ...conversa, resultadoAnalise: resultado, analisadaEm }));
+    }
+
     function adicionarMensagem(id: string, texto: string) {
         const agora = new Date();
 
@@ -110,6 +116,7 @@ export function ConversasProvider({ children }: { children: React.ReactNode }) {
             selecionarFalante,
             criarConversa,
             removerConversa,
+            salvarAnalise,
             menuMobileAberto,
             alternarMenuMobile,
             fecharMenuMobile,

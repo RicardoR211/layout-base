@@ -21,13 +21,11 @@ import { estaAgrupada } from "@/lib/estaAgrupada";
 export default function Conversa() {
     const [mostrarEstatisticas, setMostrarEstatisticas] = useState(false);
     const [analisando, setAnalisando] = useState(false);
-    const [resultadoAnalise, setResultadoAnalise] = useState<ResultadoAnalise | null>(null);
-    const [analisadaEm, setAnalisadaEm] = useState<string | null>(null);
 
     const params = useParams();
     const id = params.id as string;
 
-    const { conversas, adicionarMensagem, selecionarFalante } = useConversas();
+    const { conversas, adicionarMensagem, selecionarFalante, salvarAnalise } = useConversas();
     const conversa = conversas.find((item) => item.id === id);
 
     if(!conversa) {
@@ -35,6 +33,8 @@ export default function Conversa() {
     }
 
     const conversaAtual = conversa;
+    const resultadoAnalise = conversaAtual.resultadoAnalise ?? null;
+    const analisadaEm = conversaAtual.analisadaEm ?? null;
 
     
 
@@ -62,17 +62,13 @@ export default function Conversa() {
             
             const dados = (await resposta.json()) as ResultadoAnalise;
             
-            console.log("Resultado da análise:", resultadoAnalise);
+            console.log("Resultado da análise:", dados);
 
-            setResultadoAnalise(dados);
-            //Preciso desse horário para avisar a pessoa a ultima vez
-            //que a conversa foi analisada.
-            setAnalisadaEm(
-                    new Date().toLocaleTimeString("pt-BR", {
-                    hour: "2-digit",
-                    minute: "2-digit",
-                })
-            );
+            const horarioAnalise = new Date().toLocaleTimeString("pt-BR", {
+                hour: "2-digit",
+                minute: "2-digit",
+            });
+            salvarAnalise(id, dados, horarioAnalise);
             setMostrarEstatisticas(true);
         } catch (erro) {
             console.error("Erro ao analisar a conversa:", erro);
